@@ -7,7 +7,7 @@ COPY pyproject.toml pdm.lock README.md ./
 
 # устанавливаем pdm и зависимости
 RUN pip install --no-cache-dir pdm && \
-    pdm install --prod --no-lock --no-editable
+    pdm install --prod --no-editable
 
 # копирую исходный код
 COPY src/ ./src/
