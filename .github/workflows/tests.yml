@@ -1,0 +1,32 @@
+name: Full tests
+on:
+  push:
+    branches: [master]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          cd backend
+          pip install -e . pytest httpx
+
+      - name: Run All Tests
+        env:
+          DB_ADDR: localhost
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_NAME: postgres
+        run: |
+          cd backend
+          python -m pytest tests/ -v
